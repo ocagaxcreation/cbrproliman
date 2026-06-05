@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Informasi Warga CBR Proliman</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+<header class="hero">
+    <img src="Aset/Header.png" alt="Header" class="hero-image">
+</header>
+
+<section class="menu-card">
+
+    <a href="#" class="menu-item">
+        <img src="Aset/Ikon Beranda.png" alt="Beranda">
+        <span>Beranda</span>
+    </a>
+
+    <a href="#kegiatan-rutin" class="menu-item">
+    <img src="Aset/Ikon Agenda Kegiatan Rutin.png" alt="Kegiatan Rutin">
+    <span>Kegiatan Rutin</span>
+    </a>
+
+    <a href="#" class="menu-item" onclick="openPortal(); return false;">
+    <img src="Aset/Ikon Jadwal Tutup Portal.png" alt="Jadwal Tutup Portal">
+    <span>Jadwal Tutup Portal</span>
+</a>
+
+    <a href="#" class="menu-item" onclick="openStruktur(); return false;">
+    <img src="Aset/Ikon Struktur Pengurus.png" alt="Struktur Pengurus">
+    <span>Struktur Pengurus</span>
+</a>
+
+    <a href="#" class="menu-item" onclick="openPenghuni(); return false;">
+    <img src="Aset/Ikon Data Penghuni.png" alt="Data Penghuni">
+    <span>Data Penghuni</span>
+</a>
+
+    <a href="#" class="menu-item">
+        <img src="Aset/Ikon Dokumentasi Kegiatan.png" alt="Dokumentasi Kegiatan">
+        <span>Dokumentasi Kegiatan</span>
+    </a>
+
+    <a href="#fasilitas" class="menu-item">
+    <img src="Aset/Ikon Fasilitas Perumahan.png" alt="Fasilitas Perumahan">
+    <span>Fasilitas Perumahan</span>
+</a>
+
+    <a href="#nomor-penting" class="menu-item">
+    <img src="Aset/Ikon Nomor Penting.png" alt="Nomor Penting">
+    <span>Nomor Penting</span>
+</a>
+
+</section>
+
+<section class="agenda-terdekat">
+       <div class="agenda-card">
+        <img src="Aset/Agenda Terdekat.png" alt="Agenda">
+    </div>
+</section>
+
+<section id="kegiatan-rutin" class="agenda-rutin">
+    <h2 class="section-heading judul-kegiatan">Agenda Kegiatan Rutin</h2>
+    <div class="pill-list">
+        <div class="pill"><span class="dot">⦿</span> Kumpulan Bulanan</div>
+        <div class="pill"><span class="dot">⦿</span> Kerja Bakti</div>
+    </div>
+</section>
+
+<section id="fasilitas" class="fasilitas">
+    <h2 class="section-heading">Fasilitas Perumahan</h2>
+    <div class="facility-grid">
+        <div class="facility-pill"><span class="dot">⦿</span> Portal</div>
+        <div class="facility-pill"><span class="dot">⦿</span> CCTV</div>
+        <div class="facility-pill"><span class="dot">⦿</span> Gazebo</div>
+        <div class="facility-pill"><span class="dot">⦿</span> Masjid</div>
+    </div>
+</section>
+
+<section id="nomor-penting" class="nomor-penting">
+
+    <h2 class="section-heading nomor-title">Nomor Penting</h2>
+
+    <img src="Aset/Nomor Penting.png" alt="Nomor Penting">
+
+</section>
+
+<section class="tagline">
+    <h2>Perum. CBR Proliman</h2>
+    <p>“Bersatu Membangun Harmoni”</p>
+</section>
+
+<footer class="footer">
+    <img src="Aset/Footer.png" alt="Footer">
+</footer>
+
+</div>
+
+<!-- POPUP Jadwal Tutup Portal -->
+<div id="portalPopup" class="portal-popup">
+    <button class="close-btn" onclick="closePortal()">✕</button>
+    <img src="Aset/Petugas Portal.png" alt="Jadwal Tutup Portal">
+</div>
+
+<!-- POPUP Menu Data Penghuni -->
+<div id="penghuniPopup" class="portal-popup">
+
+    <div class="submenu-content">
+        <button onclick="openBlokDepan()">Blok Depan</button>
+        <button onclick="openBlokBelakang()">Blok Belakang</button>
+    </div>
+
+</div>
+
+<!-- POPUP Struktur Pengurus -->
+<div id="strukturPopup" class="portal-popup">
+    <button class="close-btn" onclick="closeStruktur()">✕</button>
+    <img src="Aset/Struktur Pengurus.png" alt="Struktur Pengurus">
+</div>
+
+<!-- POPUP Blok Depan -->
+<div id="blokDepanPopup" class="portal-popup">
+    <button class="close-btn" onclick="closeBlokDepan()">✕</button>
+    <img src="Aset/Data Penghuni Blok Depan.png" alt="Blok Depan">
+</div>
+
+<!-- POPUP Blok Belakang -->
+<div id="blokBelakangPopup" class="portal-popup">
+    <button class="close-btn" onclick="closeBlokBelakang()">✕</button>
+    <img src="Aset/Data Penghuni Blok Belakang.png" alt="Blok Belakang">
+</div>
+
+<script>
+function openPortal() {
+    document.getElementById("portalPopup").style.display = "block";
+    document.body.classList.add("modal-active");
+}
+
+function closePortal() {
+    document.getElementById("portalPopup").style.display = "none";
+    document.body.classList.remove("modal-active");
+}
+
+function openPenghuni() {
+    document.getElementById("penghuniPopup").style.display = "block";
+    document.body.classList.add("modal-active");
+}
+
+function closePenghuni() {
+    document.getElementById("penghuniPopup").style.display = "none";
+    document.body.classList.remove("modal-active");
+}
+
+function openBlokDepan() {
+    document.getElementById("penghuniPopup").style.display = "none";
+    document.getElementById("blokDepanPopup").style.display = "block";
+}
+
+function closeBlokDepan() {
+    document.getElementById("blokDepanPopup").style.display = "none";
+    document.body.classList.remove("modal-active");
+}
+
+function openBlokBelakang() {
+    document.getElementById("penghuniPopup").style.display = "none";
+    document.getElementById("blokBelakangPopup").style.display = "block";
+}
+
+function closeBlokBelakang() {
+    document.getElementById("blokBelakangPopup").style.display = "none";
+    document.body.classList.remove("modal-active");
+}
+
+function openStruktur() {
+    document.getElementById("strukturPopup").style.display = "block";
+    document.body.classList.add("modal-active");
+}
+
+function closeStruktur() {
+    document.getElementById("strukturPopup").style.display = "none";
+    document.body.classList.remove("modal-active");
+}
+
+</script>
+
+</body>
+</html>
